@@ -14,4 +14,7 @@ func TestTaskDiagnosisSh020SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if _, ok := node.(*syntax.File); ok || r.exit.exiting {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if _, ok := node.(*syntax.File); ok && r.exit.exiting {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
