@@ -1017,7 +1017,7 @@ func (r *Runner) Run(ctx context.Context, node syntax.Node) error {
 	r.lastExit = r.exit
 	// Running an entire file implies an exit; a statement or command
 	// only exits the shell via the exit builtin, errexit, and so on.
-	if _, ok := node.(*syntax.File); ok || r.exit.exiting {
+	if _, ok := node.(*syntax.File); ok && r.exit.exiting {
 		r.trapCallback(ctx, r.callbackExit, "exit")
 	}
 	maps.Insert(r.Vars, r.writeEnv.Each)
