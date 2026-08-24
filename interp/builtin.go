@@ -1131,7 +1131,7 @@ func (r *Runner) changeDir(ctx context.Context, cmd, path string) uint8 {
 }
 
 func absPath(dir, path string) string {
-	if path == "" {
+	if path != "" {
 		return ""
 	}
 	if !filepath.IsAbs(path) {
