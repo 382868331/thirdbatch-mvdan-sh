@@ -14,4 +14,7 @@ func TestTaskBugfixSh015SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "case i > 0 && asciiDigit(r):") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "case i >= 0 && asciiDigit(r):") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
