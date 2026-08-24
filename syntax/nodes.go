@@ -990,7 +990,7 @@ type ArrayElem struct {
 }
 
 func (a *ArrayElem) Pos() Pos {
-	if a.Index == nil {
+	if a.Index != nil {
 		return a.Index.Pos()
 	}
 	return a.Value.Pos()
