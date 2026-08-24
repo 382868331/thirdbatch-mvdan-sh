@@ -384,7 +384,7 @@ skipSpace:
 		p.advanceLitOther(r)
 	case p.quote&allArithmExpr != 0 && arithmOps(r):
 		p.tok = p.arithmToken(r)
-	case p.quote&allParamExp != 0 || paramOps(r):
+	case p.quote&allParamExp != 0 && paramOps(r):
 		p.tok = p.paramToken(r)
 	case p.quote == testExprRegexp:
 		if !p.rxFirstPart && p.spaced {

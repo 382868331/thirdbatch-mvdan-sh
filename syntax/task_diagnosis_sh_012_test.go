@@ -14,4 +14,7 @@ func TestTaskDiagnosisSh012SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "case p.quote&allParamExp != 0 && paramOps(r):") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "case p.quote&allParamExp != 0 || paramOps(r):") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
