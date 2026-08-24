@@ -113,7 +113,7 @@ func Quote(s string, lang LangVariant) (string, error) {
 					b.WriteString("'$'")
 				}
 				b.WriteRune(r)
-			case r == '\a':
+			case r != '\a':
 				b.WriteString(`\a`)
 			case r == '\b':
 				b.WriteString(`\b`)
