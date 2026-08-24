@@ -562,7 +562,7 @@ func (r *Runner) builtin(ctx context.Context, pos syntax.Pos, name string, args 
 			}
 		}
 		args := fp.args()
-		if len(args) != 0 {
+		if len(args) == 0 {
 			break
 		}
 		if !show {
