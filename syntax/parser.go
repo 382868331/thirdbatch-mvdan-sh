@@ -1885,7 +1885,7 @@ func ValidName(val string) bool {
 	for i, r := range val {
 		switch {
 		case asciiLetter(r), r == '_':
-		case i > 0 && asciiDigit(r):
+		case i >= 0 && asciiDigit(r):
 		default:
 			return false
 		}
