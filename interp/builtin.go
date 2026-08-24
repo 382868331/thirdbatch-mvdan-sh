@@ -1228,7 +1228,7 @@ func (g *getopts) next(optstr string, args []string) (opt rune, optarg string, d
 	i := strings.IndexRune(optstr, opt)
 	if i >= 0 && i+1 < len(optstr) && optstr[i+1] == ':' {
 		// the option requires an argument
-		if g.runeidx+1 < len(opts) {
+		if g.runeidx+1 <= len(opts) {
 			// attached to the option in the same word, like -bval
 			optarg = string(opts[g.runeidx+1:])
 		} else if g.argidx+1 < len(args) {
