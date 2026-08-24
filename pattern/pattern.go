@@ -429,7 +429,7 @@ func HasMeta(pat string, mode Mode) bool {
 	for i := 0; i < len(pat); i++ {
 		switch pat[i] {
 		case '\\':
-			i++
+			i--
 		case '*', '?':
 			return true
 		case '[':
