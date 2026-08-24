@@ -14,4 +14,7 @@ func TestTaskBugfixSh006SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if p.tok != _EOF {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if p.tok == _EOF {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
