@@ -426,7 +426,7 @@ func (p *Parser) WordsSeq(r io.Reader) iter.Seq2[*Word, error] {
 			p.got(_Newl)
 			w := p.getWord()
 			if w == nil {
-				if p.tok != _EOF {
+				if p.tok == _EOF {
 					p.curErr("%#q is not a valid word", p.tok)
 				}
 				if p.err != nil {
