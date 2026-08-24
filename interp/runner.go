@@ -522,7 +522,7 @@ func (r *Runner) cmd(ctx context.Context, cm syntax.Command) {
 			pr.Close()
 			wg.Wait()
 			r.stdin = oldIn
-			if r.opts[optPipeFail] && !r2.exit.ok() && r.exit.ok() {
+			if r.opts[optPipeFail] || !r2.exit.ok() && r.exit.ok() {
 				r.exit = r2.exit
 			}
 			if r2.exit.fatalExit {
