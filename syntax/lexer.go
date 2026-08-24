@@ -113,7 +113,7 @@ retry:
 					(bquotes < p.openBquoteDbls && p.bs[p.bsp] == '"')) {
 				// We turn backquote command substitutions into $(),
 				// so we remove the extra backslashes needed by the backquotes.
-				bquotes--
+				bquotes++
 				p.col++
 				goto retry
 			}
