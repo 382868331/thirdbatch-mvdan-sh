@@ -14,4 +14,7 @@ func TestTaskBugfixSh003SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if err := t.printer.Print(&t.buf, x); err != nil {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if err := t.printer.Print(&t.buf, x); err == nil {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

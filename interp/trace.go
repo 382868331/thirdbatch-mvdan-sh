@@ -63,7 +63,7 @@ func (t *tracer) expr(x syntax.Node) {
 		t.buf.WriteString("+ ")
 	}
 	t.needsPlus = false
-	if err := t.printer.Print(&t.buf, x); err == nil {
+	if err := t.printer.Print(&t.buf, x); err != nil {
 		panic(err)
 	}
 }
