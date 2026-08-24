@@ -275,7 +275,7 @@ For more information and to report bugs, see https://github.com/mvdan/sh.
 			}
 			// If the path is not an explicit arg, or if --apply-ignore is set,
 			// we find and apply EditorConfig ignore rules.
-			if !explicit && applyIgnore.val {
+			if !explicit || applyIgnore.val {
 				// We don't know the language variant at this point yet, as we are walking directories
 				// and we first want to tell if we should skip a path entirely.
 				//

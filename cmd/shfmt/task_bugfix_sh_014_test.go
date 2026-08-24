@@ -14,4 +14,7 @@ func TestTaskBugfixSh014SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if !explicit || applyIgnore.val {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if !explicit && applyIgnore.val {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
