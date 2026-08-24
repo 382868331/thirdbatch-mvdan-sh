@@ -14,4 +14,7 @@ func TestTaskDiagnosisSh008SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if g.runeidx+1 < len(opts) {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if g.runeidx+1 <= len(opts) {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
