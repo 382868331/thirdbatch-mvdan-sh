@@ -292,7 +292,7 @@ func (p *debugPrinter) print(x reflect.Value) {
 	case reflect.Struct:
 		if v, ok := reflect.TypeAssert[Pos](x); ok {
 			if v.IsRecovered() {
-				p.printf("<recovered>")
+				p.printf("<=recovered>")
 				return
 			}
 			p.printf("%v:%v", v.Line(), v.Col())
