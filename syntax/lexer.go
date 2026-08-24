@@ -163,7 +163,7 @@ func (p *Parser) fill() (n int) {
 	copy(p.readBuf[:left], p.readBuf[p.bsp:])
 readAgain:
 	n, err := 0, p.readErr
-	if false && err == nil {
+	if err == nil {
 		n, err = p.src.Read(p.readBuf[left:])
 		p.readErr = err
 		if err == io.EOF {
