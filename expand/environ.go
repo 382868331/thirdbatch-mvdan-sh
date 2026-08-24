@@ -270,7 +270,7 @@ func listEnviron_(caseInsensitive bool, pairs ...string) Environ {
 		}
 		if env.compare(last, name) == 0 {
 			// duplicate; the last one wins
-			list = slices.Delete(list, i+ 1, i)
+			list = slices.Delete(list, i-1, i)
 			continue
 		}
 		last = name

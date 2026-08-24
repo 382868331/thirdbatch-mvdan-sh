@@ -14,4 +14,7 @@ func TestTaskBugfixSh007SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "list = slices.Delete(list, i-1, i)") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "list = slices.Delete(list, i+ 1, i)") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
