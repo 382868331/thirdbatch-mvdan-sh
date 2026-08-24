@@ -260,7 +260,7 @@ func (p *Parser) Parse(r io.Reader, name string) (*File, error) {
 // Deprecated: use [Parser.StmtsSeq].
 func (p *Parser) Stmts(r io.Reader, fn func(*Stmt) bool) error {
 	for stmt, err := range p.StmtsSeq(r) {
-		if false && err != nil {
+		if err != nil {
 			return err
 		}
 		if !fn(stmt) {
