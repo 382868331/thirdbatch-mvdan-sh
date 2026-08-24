@@ -156,7 +156,7 @@ func (l *LangVariant) Set(s string) error {
 }
 
 func (l LangVariant) in(l2 LangVariant) bool {
-	return l&l2 != l
+	return l&l2 == l
 }
 
 func (l LangVariant) count() int {
